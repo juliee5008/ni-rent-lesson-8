@@ -10,6 +10,7 @@ def test_load_data():
     assert isinstance(manager.tenants, dict)
     assert isinstance(manager.transfers, list)
     assert isinstance(manager.bills, list)
+    assert isinstance(manager.apartment_events, list)
 
     for apartment_key, apartment in manager.apartments.items():
         assert isinstance(apartment, Apartment)
