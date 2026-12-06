@@ -1,8 +1,6 @@
+import json
 from pydantic import BaseModel
 from typing import Dict, List
-
-import json
-
 
 class Parameters(BaseModel):
     apartments_json_path: str = 'data/apartments.json'
@@ -112,6 +110,7 @@ class ApartmentSettlement(BaseModel):
 
 
 class TenantSettlement(BaseModel):
+    """Tenant Settelement class."""
     tenant: str
     apartment_settlement: str
     month: int
@@ -122,6 +121,7 @@ class TenantSettlement(BaseModel):
 
 
 class ApartmentEvent(BaseModel):
+    """Create apartment event class."""
     date: str
     apartment: str
     amount_pln: float | None = None
@@ -131,6 +131,7 @@ class ApartmentEvent(BaseModel):
 
     @staticmethod
     def from_json_file(file_path: str) -> List['ApartmentEvent']:
+        """Read apartment events from json file."""
         data = None
         with open(file_path, 'r') as file:
             data = json.load(file)
